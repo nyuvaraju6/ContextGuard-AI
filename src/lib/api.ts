@@ -19,9 +19,25 @@ function buildHeaders(): HeadersInit {
 }
 
 async function handleJson<T>(res: Response): Promise<T> {
-  const data = await res.json();
+  const raw = await res.text();
+  let data: unknown = null;
+  if (raw) {
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(
+        res.ok
+          ? 'Server returned an invalid response format.'
+          : `API endpoint unavailable (${res.status}): ${raw.slice(0, 80)}`
+      );
+    }
+  }
   if (!res.ok) {
-    throw new Error((data as { error?: string })?.error || `Request failed (${res.status})`);
+    const errMsg =
+      data && typeof data === 'object' && 'error' in data && typeof (data as { error?: unknown }).error === 'string'
+        ? (data as { error: string }).error
+        : `Request failed (${res.status})`;
+    throw new Error(errMsg);
   }
   return data as T;
 }

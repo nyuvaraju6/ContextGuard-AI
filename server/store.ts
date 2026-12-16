@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   ActivityEvent,
@@ -16,7 +17,10 @@ import { createInitialSeedData, DEMO_PROFILES } from './seedData';
 import { hindsightAdapter } from './hindsightAdapter';
 import { getLlmAvailability } from './llmAdapter';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR =
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join(os.tmpdir(), 'contextguard-data')
+    : path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'contextguard-db.json');
 
 interface PersistedUserBucket {
@@ -112,8 +116,8 @@ class WorkspaceStore {
         fs.mkdirSync(DATA_DIR, { recursive: true });
       }
       fs.writeFileSync(DB_FILE, JSON.stringify(this.root, null, 2), 'utf-8');
-    } catch (err) {
-      console.error('Failed to persist store:', err);
+    } catch {
+      // Fallback safely to in-memory state on read-only serverless filesystems
     }
   }
 
