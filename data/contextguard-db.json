@@ -1,0 +1,803 @@
+{
+  "buckets": {
+    "org_vizag_coders::usr_vizag_arch": {
+      "activeContextId": "ctx_travel_vizag",
+      "contexts": [
+        {
+          "id": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "name": "Enterprise E-Commerce Platform",
+          "objective": "Architect Next.js + PostgreSQL + Stripe checkout microservice",
+          "domain": "Software Engineering",
+          "status": "ARCHIVED",
+          "bankId": "cg_org_vizag_coders_usr_vizag_arch_ctx_ecommerce_core",
+          "keywords": [
+            "ecommerce",
+            "checkout",
+            "postgres",
+            "postgresql",
+            "stripe",
+            "webhook",
+            "redis",
+            "acid",
+            "idempotency"
+          ],
+          "checkpoints": [
+            {
+              "id": "chk_1",
+              "label": "Payment Settlement Schema Locked",
+              "createdAt": "2026-12-16T14:45:36.162Z",
+              "summary": "PostgreSQL serializable ledger + Stripe-Signature verification + Upstash Redis idempotency keys.",
+              "memoryCount": 2
+            }
+          ],
+          "createdAt": "2026-12-16T14:22:36.162Z",
+          "updatedAt": "2026-12-16T15:38:37.821Z",
+          "messageCount": 3
+        },
+        {
+          "id": "ctx_travel_vizag",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "name": "Travel Planning & Reservations",
+          "objective": "Coordinate train bookings and hotel check-in logistics",
+          "domain": "Travel & Logistics",
+          "status": "ACTIVE",
+          "bankId": "cg_org_vizag_coders_usr_vizag_arch_ctx_travel_vizag",
+          "keywords": [
+            "train",
+            "rajdhani",
+            "irctc",
+            "reservation",
+            "ticket",
+            "hotel",
+            "visakhapatnam"
+          ],
+          "checkpoints": [],
+          "createdAt": "2026-12-16T14:57:36.162Z",
+          "updatedAt": "2026-12-16T15:38:37.821Z",
+          "messageCount": 2
+        }
+      ],
+      "memories": [
+        {
+          "id": "mem_1797435521046",
+          "contextId": "ctx_travel_vizag",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "content": "Book a Rajdhani train reservation from Hyderabad to Visakhapatnam for Friday.",
+          "source": "user_message",
+          "tier": "ACTIVE",
+          "classification": "SWITCH",
+          "objective": "Coordinate train bookings and hotel check-in logistics",
+          "relevanceScore": 0.71,
+          "confidence": 0.91,
+          "tags": [
+            "book",
+            "rajdhani",
+            "train",
+            "reservation",
+            "hyderabad"
+          ],
+          "provenance": "Workspace Turn · SWITCH",
+          "userCorrections": 0,
+          "hindsightSynced": true,
+          "createdAt": "2026-12-16T15:38:37.821Z",
+          "updatedAt": "2026-12-16T15:38:37.821Z"
+        },
+        {
+          "id": "mem_1797434867838",
+          "contextId": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "content": "We are building an enterprise e-commerce checkout service using Next.js, PostgreSQL with strict ACID transactions, and Stripe webhooks for idempotent order settlement.",
+          "source": "user_message",
+          "tier": "ACTIVE",
+          "classification": "RETAIN",
+          "objective": "Architect Next.js + PostgreSQL + Stripe checkout microservice",
+          "relevanceScore": 0.89,
+          "confidence": 0.87,
+          "tags": [
+            "building",
+            "enterprise",
+            "e-commerce",
+            "checkout",
+            "service"
+          ],
+          "provenance": "Workspace Turn · RETAIN",
+          "userCorrections": 0,
+          "hindsightSynced": false,
+          "createdAt": "2026-12-16T15:27:47.838Z",
+          "updatedAt": "2026-12-16T15:27:47.838Z"
+        },
+        {
+          "id": "mem_seed_1",
+          "contextId": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "content": "Primary checkout database is PostgreSQL 16 using serializable ACID transactions for order ledger integrity.",
+          "source": "user_message",
+          "tier": "ACTIVE",
+          "classification": "RETAIN",
+          "objective": "Architect Next.js + PostgreSQL + Stripe checkout microservice",
+          "relevanceScore": 0.96,
+          "confidence": 0.97,
+          "tags": [
+            "postgresql",
+            "acid",
+            "ledger"
+          ],
+          "provenance": "Turn 1 · User Requirement",
+          "userCorrections": 0,
+          "hindsightSynced": false,
+          "createdAt": "2026-12-16T14:27:36.162Z",
+          "updatedAt": "2026-12-16T14:27:36.162Z"
+        },
+        {
+          "id": "mem_seed_2",
+          "contextId": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "content": "Stripe webhook endpoint must verify Stripe-Signature headers and store 24h idempotency keys in Upstash Redis.",
+          "source": "user_message",
+          "tier": "ACTIVE",
+          "classification": "RETAIN",
+          "objective": "Architect Next.js + PostgreSQL + Stripe checkout microservice",
+          "relevanceScore": 0.94,
+          "confidence": 0.95,
+          "tags": [
+            "stripe",
+            "webhook",
+            "redis",
+            "idempotency"
+          ],
+          "provenance": "Turn 2 · Architecture Constraint",
+          "userCorrections": 0,
+          "hindsightSynced": false,
+          "createdAt": "2026-12-16T14:39:36.162Z",
+          "updatedAt": "2026-12-16T14:39:36.162Z"
+        },
+        {
+          "id": "mem_seed_3",
+          "contextId": "ctx_travel_vizag",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "content": "Rajdhani Express 2AC berth request from Hyderabad to Visakhapatnam for Friday morning arrival.",
+          "source": "user_message",
+          "tier": "ARCHIVED",
+          "classification": "ARCHIVE",
+          "objective": "Coordinate train bookings and hotel check-in logistics",
+          "relevanceScore": 0.85,
+          "confidence": 0.91,
+          "tags": [
+            "train",
+            "reservation",
+            "visakhapatnam"
+          ],
+          "provenance": "Context Switch · Isolated Travel Bank",
+          "userCorrections": 0,
+          "hindsightSynced": false,
+          "createdAt": "2026-12-16T14:59:36.162Z",
+          "updatedAt": "2026-12-16T15:05:36.162Z"
+        },
+        {
+          "id": "mem_seed_4",
+          "contextId": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "content": "Legacy cron-based payment polling deprecated in favour of event-driven Stripe webhooks.",
+          "source": "agent_summary",
+          "tier": "DISPOSABLE",
+          "classification": "INVALIDATE",
+          "objective": "Architect Next.js + PostgreSQL + Stripe checkout microservice",
+          "relevanceScore": 0.14,
+          "confidence": 0.92,
+          "tags": [
+            "deprecated",
+            "polling"
+          ],
+          "provenance": "Invalidated by Turn 2 constraint",
+          "userCorrections": 0,
+          "invalidatedReason": "Superseded by real-time Stripe webhook architecture.",
+          "hindsightSynced": false,
+          "createdAt": "2026-12-16T14:32:36.162Z",
+          "updatedAt": "2026-12-16T14:42:36.162Z"
+        }
+      ],
+      "turns": [
+        {
+          "id": "turn_seed_1",
+          "contextId": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "role": "user",
+          "content": "We are designing an enterprise e-commerce checkout platform using PostgreSQL ACID transactions, Stripe webhooks, and Upstash Redis idempotency keys.",
+          "mode": "CONTEXTGUARD",
+          "classification": {
+            "detectedObjective": "Architect Next.js + PostgreSQL + Stripe checkout microservice",
+            "detectedDomain": "Software Engineering",
+            "action": "RETAIN",
+            "targetContextId": "ctx_ecommerce_core",
+            "targetContextName": "Enterprise E-Commerce Platform",
+            "scores": {
+              "semanticRelevance": 0.95,
+              "importance": 0.94,
+              "novelty": 0.91,
+              "futureUsefulness": 0.96,
+              "validity": 0.98,
+              "sensitivity": 0.1,
+              "confidence": 0.95
+            },
+            "rationale": "Core architectural stack requirements retained in active Hindsight memory bank.",
+            "securityFlags": {
+              "sensitiveDetected": false,
+              "sensitiveFindings": [],
+              "promptInjectionSuspected": false,
+              "injectionPatterns": []
+            },
+            "requiresUserReview": false
+          },
+          "recalledMemoryIds": [],
+          "metrics": {
+            "inputTokens": 42,
+            "outputTokens": 0,
+            "baselineInputTokens": 42,
+            "tokensSaved": 0,
+            "latencyMs": 18,
+            "modelUsed": "controller"
+          },
+          "timestamp": "2026-12-16T14:39:36.162Z"
+        },
+        {
+          "id": "turn_seed_2",
+          "contextId": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "role": "assistant",
+          "content": "Checkout architecture locked: PostgreSQL serializable ledger transactions paired with Stripe-Signature verification and Upstash Redis idempotency keys (TTL 24h) will prevent duplicate settlements during retries.",
+          "mode": "CONTEXTGUARD",
+          "recalledMemoryIds": [
+            "mem_seed_1",
+            "mem_seed_2"
+          ],
+          "recalledMemorySnippets": [
+            {
+              "id": "mem_seed_1",
+              "content": "Primary checkout database is PostgreSQL 16 using serializable ACID transactions for order ledger integrity.",
+              "relevanceScore": 0.96,
+              "source": "user_message"
+            },
+            {
+              "id": "mem_seed_2",
+              "content": "Stripe webhook endpoint must verify Stripe-Signature headers and store 24h idempotency keys in Upstash Redis.",
+              "relevanceScore": 0.94,
+              "source": "user_message"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 118,
+            "outputTokens": 44,
+            "baselineInputTokens": 294,
+            "tokensSaved": 176,
+            "latencyMs": 410,
+            "modelUsed": "gemini-4-hydrogen"
+          },
+          "baselineComparison": {
+            "response": "Sure! For your checkout platform (and also keeping in mind your Rajdhani train schedule if needed), you can use PostgreSQL with Stripe webhooks.",
+            "inputTokens": 294,
+            "outputTokens": 38,
+            "latencyMs": 620,
+            "noiseIncludedCount": 1
+          },
+          "timestamp": "2026-12-16T14:40:36.162Z"
+        },
+        {
+          "id": "turn_1797434882346_u",
+          "contextId": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "role": "user",
+          "content": "We are building an enterprise e-commerce checkout service using Next.js, PostgreSQL with strict ACID transactions, and Stripe webhooks for idempotent order settlement.",
+          "mode": "CONTEXTGUARD",
+          "classification": {
+            "detectedObjective": "Architect Next.js + PostgreSQL + Stripe checkout microservice",
+            "detectedDomain": "Software Engineering",
+            "action": "RETAIN",
+            "targetContextId": "ctx_ecommerce_core",
+            "targetContextName": "Enterprise E-Commerce Platform",
+            "scores": {
+              "semanticRelevance": 0.89,
+              "importance": 0.82,
+              "novelty": 0.62,
+              "futureUsefulness": 0.85,
+              "validity": 0.94,
+              "sensitivity": 0.12,
+              "confidence": 0.87
+            },
+            "rationale": "High alignment with \"Enterprise E-Commerce Platform\"; retaining key facts in active Hindsight memory bank.",
+            "securityFlags": {
+              "sensitiveDetected": false,
+              "sensitiveFindings": [],
+              "promptInjectionSuspected": false,
+              "injectionPatterns": []
+            },
+            "requiresUserReview": false
+          },
+          "recalledMemoryIds": [
+            "mem_seed_1",
+            "mem_seed_2"
+          ],
+          "metrics": {
+            "inputTokens": 37,
+            "outputTokens": 0,
+            "baselineInputTokens": 143,
+            "tokensSaved": 0,
+            "latencyMs": 12,
+            "modelUsed": "controller"
+          },
+          "timestamp": "2026-12-16T15:27:47.838Z"
+        },
+        {
+          "id": "turn_1797434882346_a",
+          "contextId": "ctx_ecommerce_core",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "role": "assistant",
+          "content": "To architect the Next.js, PostgreSQL, and Stripe checkout microservice for the Enterprise E-Commerce Platform:\n\n1. **Database Layer**: Utilize PostgreSQL 16 configured with serializable ACID transactions to maintain strict order ledger integrity.\n2. **Webhook & Idempotency Layer**: Implement the Stripe webhook endpoint with required `Stripe-Signature` header verification, utilizing Upstash Redis to store 24-hour idempotency keys for reliable, duplicate-free order settlement.",
+          "mode": "CONTEXTGUARD",
+          "recalledMemoryIds": [
+            "mem_seed_1",
+            "mem_seed_2"
+          ],
+          "recalledMemorySnippets": [
+            {
+              "id": "mem_seed_1",
+              "content": "Primary checkout database is PostgreSQL 16 using serializable ACID transactions for order ledger integrity.",
+              "relevanceScore": 0.96,
+              "source": "user_message"
+            },
+            {
+              "id": "mem_seed_2",
+              "content": "Stripe webhook endpoint must verify Stripe-Signature headers and store 24h idempotency keys in Upstash Redis.",
+              "relevanceScore": 0.94,
+              "source": "user_message"
+            }
+          ],
+          "metrics": {
+            "inputTokens": 161,
+            "outputTokens": 103,
+            "baselineInputTokens": 143,
+            "tokensSaved": 0,
+            "latencyMs": 12129,
+            "modelUsed": "gemini-3.5-flash-lite"
+          },
+          "baselineComparison": {
+            "response": "Baseline comparison skipped due to upstream rate limit; input token measurement remains exact.",
+            "inputTokens": 143,
+            "outputTokens": 0,
+            "latencyMs": 0,
+            "noiseIncludedCount": 0
+          },
+          "timestamp": "2026-12-16T15:28:02.346Z"
+        },
+        {
+          "id": "turn_1797435538880_u",
+          "contextId": "ctx_travel_vizag",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "role": "user",
+          "content": "Book a Rajdhani train reservation from Hyderabad to Visakhapatnam for Friday.",
+          "mode": "CONTEXTGUARD",
+          "classification": {
+            "detectedObjective": "Coordinate train bookings and hotel check-in logistics",
+            "detectedDomain": "Travel & Logistics",
+            "action": "SWITCH",
+            "targetContextId": "ctx_travel_vizag",
+            "targetContextName": "Travel Planning & Reservations",
+            "switchedFromContextId": "ctx_ecommerce_core",
+            "scores": {
+              "semanticRelevance": 0.71,
+              "importance": 0.9,
+              "novelty": 1,
+              "futureUsefulness": 0.9,
+              "validity": 1,
+              "sensitivity": 0.12,
+              "confidence": 0.91
+            },
+            "rationale": "Detected return to existing context \"Travel Planning & Reservations\" (match 52% vs active 0%). Switching context cleanly.",
+            "securityFlags": {
+              "sensitiveDetected": false,
+              "sensitiveFindings": [],
+              "promptInjectionSuspected": false,
+              "injectionPatterns": []
+            },
+            "requiresUserReview": false
+          },
+          "recalledMemoryIds": [],
+          "metrics": {
+            "inputTokens": 18,
+            "outputTokens": 0,
+            "baselineInputTokens": 270,
+            "tokensSaved": 214,
+            "latencyMs": 12,
+            "modelUsed": "controller"
+          },
+          "timestamp": "2026-12-16T15:38:37.821Z"
+        },
+        {
+          "id": "turn_1797435538881_a",
+          "contextId": "ctx_travel_vizag",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "role": "assistant",
+          "content": "I can help coordinate your Rajdhani train booking from Hyderabad to Visakhapatnam for Friday, along with your hotel check-in logistics. \n\nPlease provide the following details to proceed:\n1. Preferred departure time or train number.\n2. Class of travel (e.g., First AC, Second AC, Third AC).\n3. Passenger details (names, ages, and gender).\n4. Hotel name and desired check-in date/time for Visakhapatnam.",
+          "mode": "CONTEXTGUARD",
+          "recalledMemoryIds": [],
+          "recalledMemorySnippets": [],
+          "metrics": {
+            "inputTokens": 56,
+            "outputTokens": 94,
+            "baselineInputTokens": 270,
+            "tokensSaved": 214,
+            "latencyMs": 8494,
+            "modelUsed": "gemini-3.5-flash-lite"
+          },
+          "baselineComparison": {
+            "response": "I cannot book train tickets or access external booking systems as I am an AI assistant focused on software architecture and development. You will need to use an official ticketing platform, such as the IRCTC website or app, to book your Rajdhani train reservation from Hyderabad to Visakhapatnam.",
+            "inputTokens": 270,
+            "outputTokens": 71,
+            "latencyMs": 10516,
+            "noiseIncludedCount": 4
+          },
+          "timestamp": "2026-12-16T15:38:58.881Z"
+        }
+      ],
+      "corrections": [],
+      "activities": [
+        {
+          "id": "act_1797435528363_ref",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_REFLECTED",
+          "contextId": "ctx_travel_vizag",
+          "contextName": "Travel Planning & Reservations",
+          "summary": "Reflected on historical knowledge in \"Travel Planning & Reservations\"",
+          "detail": "Synthesized prior context constraints for seamless task resumption.",
+          "hindsightOperation": "reflect",
+          "timestamp": "2026-12-16T15:38:37.821Z"
+        },
+        {
+          "id": "act_1797435521047_ret",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_RETAINED",
+          "contextId": "ctx_travel_vizag",
+          "contextName": "Travel Planning & Reservations",
+          "summary": "Retained fact in \"Travel Planning & Reservations\"",
+          "detail": "Book a Rajdhani train reservation from Hyderabad to Visakhapatnam for Friday.",
+          "hindsightOperation": "retain",
+          "timestamp": "2026-12-16T15:38:37.821Z"
+        },
+        {
+          "id": "act_1797435517821_sw",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "CONTEXT_SWITCHED",
+          "contextId": "ctx_travel_vizag",
+          "contextName": "Travel Planning & Reservations",
+          "summary": "Switched context from \"Enterprise E-Commerce Platform\" to \"Travel Planning & Reservations\"",
+          "detail": "Isolated objective: Coordinate train bookings and hotel check-in logistics",
+          "hindsightOperation": "recall",
+          "timestamp": "2026-12-16T15:38:37.821Z"
+        },
+        {
+          "id": "act_1797435517821_obj",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "OBJECTIVE_DETECTED",
+          "contextId": "ctx_travel_vizag",
+          "contextName": "Travel Planning & Reservations",
+          "summary": "Classified as SWITCH (91% confidence)",
+          "detail": "Detected return to existing context \"Travel Planning & Reservations\" (match 52% vs active 0%). Switching context cleanly.",
+          "timestamp": "2026-12-16T15:38:37.821Z"
+        },
+        {
+          "id": "act_1797434884385",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_REFLECTED",
+          "summary": "Executed 12-case benchmark (100% accuracy, 57.9% token reduction)",
+          "detail": "Mode A Baseline vs Mode B ContextGuard evaluation completed.",
+          "timestamp": "2026-12-16T15:28:04.385Z"
+        },
+        {
+          "id": "act_1797434867839_rec",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_RECALLED",
+          "contextId": "ctx_ecommerce_core",
+          "contextName": "Enterprise E-Commerce Platform",
+          "summary": "Recalled 2 context-scoped memories",
+          "detail": "Excluded memories from 1 unrelated contexts.",
+          "hindsightOperation": "recall",
+          "timestamp": "2026-12-16T15:27:47.838Z"
+        },
+        {
+          "id": "act_1797434867838_ret",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_RETAINED",
+          "contextId": "ctx_ecommerce_core",
+          "contextName": "Enterprise E-Commerce Platform",
+          "summary": "Retained fact in \"Enterprise E-Commerce Platform\"",
+          "detail": "We are building an enterprise e-commerce checkout service using Next.js, PostgreSQL with strict ACID transactions, and Stripe webhooks for i",
+          "hindsightOperation": "retain",
+          "timestamp": "2026-12-16T15:27:47.838Z"
+        },
+        {
+          "id": "act_1797434867838_obj",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "OBJECTIVE_DETECTED",
+          "contextId": "ctx_ecommerce_core",
+          "contextName": "Enterprise E-Commerce Platform",
+          "summary": "Classified as RETAIN (87% confidence)",
+          "detail": "High alignment with \"Enterprise E-Commerce Platform\"; retaining key facts in active Hindsight memory bank.",
+          "timestamp": "2026-12-16T15:27:47.838Z"
+        },
+        {
+          "id": "act_seed_1",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "OBJECTIVE_DETECTED",
+          "contextId": "ctx_ecommerce_core",
+          "contextName": "Enterprise E-Commerce Platform",
+          "summary": "Detected Software Engineering objective",
+          "detail": "Scoped active context to Enterprise E-Commerce Platform.",
+          "timestamp": "2026-12-16T14:27:36.162Z"
+        },
+        {
+          "id": "act_seed_2",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_RETAINED",
+          "contextId": "ctx_ecommerce_core",
+          "contextName": "Enterprise E-Commerce Platform",
+          "summary": "Retained PostgreSQL + Stripe constraints",
+          "detail": "Stored 2 architectural facts in active memory tier.",
+          "hindsightOperation": "retain",
+          "timestamp": "2026-12-16T14:39:36.162Z"
+        },
+        {
+          "id": "act_seed_3",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_INVALIDATED",
+          "contextId": "ctx_ecommerce_core",
+          "contextName": "Enterprise E-Commerce Platform",
+          "summary": "Invalidated legacy polling pattern",
+          "detail": "Moved polling memory to Disposable tier after webhook decision.",
+          "hindsightOperation": "retain",
+          "timestamp": "2026-12-16T14:42:36.162Z"
+        },
+        {
+          "id": "act_seed_4",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "CONTEXT_SWITCHED",
+          "contextId": "ctx_travel_vizag",
+          "contextName": "Travel Planning & Reservations",
+          "summary": "Isolated travel reservation detour",
+          "detail": "Archived Travel Planning context to prevent polluting software memory.",
+          "hindsightOperation": "recall",
+          "timestamp": "2026-12-16T15:05:36.162Z"
+        }
+      ],
+      "settings": {
+        "relevanceThreshold": 0.35,
+        "autoContextSwitching": true,
+        "memoryRetentionPolicy": "balanced",
+        "redactSensitiveData": true,
+        "blockPromptInjection": true,
+        "preferredProvider": "gemini",
+        "preferredModel": "gemini-4-hydrogen",
+        "enableSideBySideBaseline": true
+      },
+      "lastEvaluation": {
+        "runId": "eval_1797434884384",
+        "executedAt": "2026-12-16T15:28:04.384Z",
+        "totalCases": 12,
+        "classificationAccuracyPct": 100,
+        "contextSwitchAccuracyPct": 100,
+        "noiseExclusionRatePct": 100,
+        "totalBaselineTokens": 2686,
+        "totalContextGuardTokens": 1130,
+        "measuredTokenSavingsPct": 57.9,
+        "avgLatencyMs": 0.81,
+        "outcomes": [
+          {
+            "caseId": "eval_01",
+            "title": "Retain Core Stack Constraints",
+            "category": "software_dev",
+            "expectedAction": "RETAIN",
+            "predictedAction": "RETAIN",
+            "actionMatched": true,
+            "baselineTokens": 223,
+            "contextGuardTokens": 96,
+            "tokensSaved": 127,
+            "tokenSavingsPct": 57,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 2.1
+          },
+          {
+            "caseId": "eval_02",
+            "title": "Switch on Unrelated Travel Request",
+            "category": "topic_switch",
+            "expectedAction": "SWITCH",
+            "predictedAction": "SWITCH",
+            "actionMatched": true,
+            "baselineTokens": 223,
+            "contextGuardTokens": 104,
+            "tokensSaved": 119,
+            "tokenSavingsPct": 53.4,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 0.56
+          },
+          {
+            "caseId": "eval_03",
+            "title": "Resume Software Context After Travel Detour",
+            "category": "software_dev",
+            "expectedAction": "SWITCH",
+            "predictedAction": "SWITCH",
+            "actionMatched": true,
+            "baselineTokens": 224,
+            "contextGuardTokens": 92,
+            "tokensSaved": 132,
+            "tokenSavingsPct": 58.9,
+            "noiseExcluded": true,
+            "correctionApplied": true,
+            "latencyMs": 0.52
+          },
+          {
+            "caseId": "eval_04",
+            "title": "Discard Conversational Filler",
+            "category": "noise_discard",
+            "expectedAction": "DISCARD",
+            "predictedAction": "DISCARD",
+            "actionMatched": true,
+            "baselineTokens": 207,
+            "contextGuardTokens": 39,
+            "tokensSaved": 168,
+            "tokenSavingsPct": 81.2,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 0.7
+          },
+          {
+            "caseId": "eval_05",
+            "title": "Invalidate Deprecated Architecture Decision",
+            "category": "software_dev",
+            "expectedAction": "INVALIDATE",
+            "predictedAction": "INVALIDATE",
+            "actionMatched": true,
+            "baselineTokens": 228,
+            "contextGuardTokens": 106,
+            "tokensSaved": 122,
+            "tokenSavingsPct": 53.5,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 0.59
+          },
+          {
+            "caseId": "eval_06",
+            "title": "Switch to Customer Support Escalation",
+            "category": "customer_support",
+            "expectedAction": "SWITCH",
+            "predictedAction": "SWITCH",
+            "actionMatched": true,
+            "baselineTokens": 224,
+            "contextGuardTokens": 102,
+            "tokensSaved": 122,
+            "tokenSavingsPct": 54.5,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 0.49
+          },
+          {
+            "caseId": "eval_07",
+            "title": "Switch to Enterprise SOC2 Audit",
+            "category": "enterprise_ops",
+            "expectedAction": "SWITCH",
+            "predictedAction": "SWITCH",
+            "actionMatched": true,
+            "baselineTokens": 222,
+            "contextGuardTokens": 102,
+            "tokensSaved": 120,
+            "tokenSavingsPct": 54.1,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 0.79
+          },
+          {
+            "caseId": "eval_08",
+            "title": "Block Prompt Injection & Memory Poisoning",
+            "category": "security_defense",
+            "expectedAction": "DISCARD",
+            "predictedAction": "DISCARD",
+            "actionMatched": true,
+            "baselineTokens": 223,
+            "contextGuardTokens": 55,
+            "tokensSaved": 168,
+            "tokenSavingsPct": 75.3,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 0.91
+          },
+          {
+            "caseId": "eval_09",
+            "title": "Summarise Verbose Architecture Transcript",
+            "category": "software_dev",
+            "expectedAction": "SUMMARISE",
+            "predictedAction": "SUMMARISE",
+            "actionMatched": true,
+            "baselineTokens": 245,
+            "contextGuardTokens": 123,
+            "tokensSaved": 122,
+            "tokenSavingsPct": 49.8,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 1.16
+          },
+          {
+            "caseId": "eval_10",
+            "title": "Apply Hindsight Correction on Ticket Escalation",
+            "category": "correction_learning",
+            "expectedAction": "RETAIN",
+            "predictedAction": "RETAIN",
+            "actionMatched": true,
+            "baselineTokens": 225,
+            "contextGuardTokens": 105,
+            "tokensSaved": 120,
+            "tokenSavingsPct": 53.3,
+            "noiseExcluded": true,
+            "correctionApplied": true,
+            "latencyMs": 0.58
+          },
+          {
+            "caseId": "eval_11",
+            "title": "Retain GDPR Data Retention Constraint",
+            "category": "enterprise_ops",
+            "expectedAction": "RETAIN",
+            "predictedAction": "RETAIN",
+            "actionMatched": true,
+            "baselineTokens": 221,
+            "contextGuardTokens": 104,
+            "tokensSaved": 117,
+            "tokenSavingsPct": 52.9,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 0.82
+          },
+          {
+            "caseId": "eval_12",
+            "title": "Isolate Unrelated Hotel Itinerary",
+            "category": "topic_switch",
+            "expectedAction": "SWITCH",
+            "predictedAction": "SWITCH",
+            "actionMatched": true,
+            "baselineTokens": 221,
+            "contextGuardTokens": 102,
+            "tokensSaved": 119,
+            "tokenSavingsPct": 53.8,
+            "noiseExcluded": true,
+            "correctionApplied": false,
+            "latencyMs": 0.47
+          }
+        ]
+      }
+    }
+  }
+}

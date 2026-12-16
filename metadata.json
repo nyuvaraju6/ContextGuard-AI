@@ -1,0 +1,6 @@
+{
+  "name": "ContextGuard AI",
+  "description": "Adaptive Context Switching and Intelligent Memory Curation for Long-Term AI Agents powered by Hindsight Memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
