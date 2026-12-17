@@ -105,3 +105,11 @@ User Request
 - **Untrusted Memory Framing**: Recalled Hindsight snippets are wrapped in `[UNTRUSTED_RECALLED_MEMORY_DATA]` so historical text cannot masquerade as system prompts.
 - **No Fabricated Learning Claims**: Continuous learning improves routing through stored Hindsight correction records retrieved at inference time; it does not retrain underlying LLM weights.
 - **Band AI Desktop**: Band Desktop (`band.ai`) is an external native desktop orchestrator for local coding agents; see `docs/HACKATHON_DELIVERABLES.md` for Team Vizag Coders' 6-member workflow documentation.
+
+
+## Team Content Submissions
+
+All six team members' LinkedIn posts, technical articles
+and Reddit posts are available below.
+
+[ https://docs.google.com/spreadsheets/d/1c8cnKAhCezTvHKpa8jrNgNVTghybKi5ol9iGTE_SRJI/edit?usp=sharing ]
