@@ -10,9 +10,22 @@ export interface HindsightStatus {
   lastError?: string;
 }
 
+async function withHindsightTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
+  });
+  try {
+    return await Promise.race([promise, timeoutPromise]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 class HindsightAdapter {
   private client: HindsightClient | null = null;
   private status: HindsightStatus;
+  private cooldownUntil = 0;
 
   constructor() {
     const apiKey = (process.env.HINDSIGHT_API_KEY || '').trim();
@@ -42,15 +55,28 @@ class HindsightAdapter {
     return { ...this.status };
   }
 
+  private canAttemptCloud(): boolean {
+    return Boolean(this.client) && Date.now() >= this.cooldownUntil;
+  }
+
+  private recordCloudFailure(msg: string) {
+    this.status.lastError = msg;
+    this.cooldownUntil = Date.now() + 30_000;
+  }
+
   async ensureBank(bankId: string, name: string, mission: string): Promise<boolean> {
-    if (!this.client) return false;
+    if (!this.canAttemptCloud() || !this.client) return false;
     try {
-      await this.client.createBank(bankId, { name, mission });
+      await withHindsightTimeout(
+        this.client.createBank(bankId, { name, mission }),
+        2500,
+        'Hindsight createBank'
+      );
       this.status.lastSyncAt = new Date().toISOString();
       this.status.lastError = undefined;
       return true;
     } catch (err) {
-      this.status.lastError = err instanceof Error ? err.message : 'Failed to create Hindsight bank';
+      this.recordCloudFailure(err instanceof Error ? err.message : 'Failed to create Hindsight bank');
       return false;
     }
   }
@@ -60,20 +86,24 @@ class HindsightAdapter {
     content: string,
     metadata: Record<string, string>
   ): Promise<{ synced: boolean; error?: string }> {
-    if (!this.client) {
+    if (!this.canAttemptCloud() || !this.client) {
       return { synced: false };
     }
     try {
-      await this.client.retain(bankId, content, {
-        timestamp: new Date(),
-        metadata,
-      });
+      await withHindsightTimeout(
+        this.client.retain(bankId, content, {
+          timestamp: new Date(),
+          metadata,
+        }),
+        2500,
+        'Hindsight retain'
+      );
       this.status.lastSyncAt = new Date().toISOString();
       this.status.lastError = undefined;
       return { synced: true };
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Hindsight retain failed';
-      this.status.lastError = msg;
+      this.recordCloudFailure(msg);
       return { synced: false, error: msg };
     }
   }
@@ -92,9 +122,13 @@ class HindsightAdapter {
     let hindsightResults: Array<{ text: string; type?: string }> = [];
     let synced = false;
 
-    if (this.client) {
+    if (this.canAttemptCloud() && this.client) {
       try {
-        const res = await this.client.recall(bankId, query, { budget: 'mid' });
+        const res = await withHindsightTimeout(
+          this.client.recall(bankId, query, { budget: 'mid' }),
+          2500,
+          'Hindsight recall'
+        );
         if (Array.isArray(res?.results)) {
           hindsightResults = res.results.slice(0, limit).map((r) => ({
             text: r.text,
@@ -105,7 +139,7 @@ class HindsightAdapter {
           this.status.lastError = undefined;
         }
       } catch (err) {
-        this.status.lastError = err instanceof Error ? err.message : 'Hindsight recall failed';
+        this.recordCloudFailure(err instanceof Error ? err.message : 'Hindsight recall failed');
       }
     }
 
@@ -130,16 +164,20 @@ class HindsightAdapter {
     bankId: string,
     query: string
   ): Promise<{ text: string | null; synced: boolean }> {
-    if (!this.client) {
+    if (!this.canAttemptCloud() || !this.client) {
       return { text: null, synced: false };
     }
     try {
-      const res = await this.client.reflect(bankId, query);
+      const res = await withHindsightTimeout(
+        this.client.reflect(bankId, query),
+        2500,
+        'Hindsight reflect'
+      );
       this.status.lastSyncAt = new Date().toISOString();
       this.status.lastError = undefined;
       return { text: res?.text ?? null, synced: true };
     } catch (err) {
-      this.status.lastError = err instanceof Error ? err.message : 'Hindsight reflect failed';
+      this.recordCloudFailure(err instanceof Error ? err.message : 'Hindsight reflect failed');
       return { text: null, synced: false };
     }
   }

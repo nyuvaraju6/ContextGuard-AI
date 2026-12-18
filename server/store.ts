@@ -86,6 +86,7 @@ export async function cacheActiveContextInRedis(
     await fetch(`${url}/set/cg:active:${orgId}:${userId}/${encodeURIComponent(activeContextId)}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(1500),
     });
   } catch {
     // Non-fatal optional Redis cache failure

@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "types": ["node"],
+    "lib": ["ES2022"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": [
+    "server",
+    "server.ts",
+    "src/lib/contextEngine.ts",
+    "src/lib/syntheticDataset.ts",
+    "src/lib/contextEngine.test.ts",
+    "src/types"
+  ]
+}

@@ -456,6 +456,24 @@
       "corrections": [],
       "activities": [
         {
+          "id": "act_1797439013387",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_REFLECTED",
+          "summary": "Executed 12-case benchmark (100% accuracy, 57.9% token reduction)",
+          "detail": "Mode A Baseline vs Mode B ContextGuard evaluation completed.",
+          "timestamp": "2026-12-16T16:36:53.387Z"
+        },
+        {
+          "id": "act_1797438525166",
+          "userId": "usr_vizag_arch",
+          "orgId": "org_vizag_coders",
+          "type": "MEMORY_REFLECTED",
+          "summary": "Executed 12-case benchmark (100% accuracy, 57.9% token reduction)",
+          "detail": "Mode A Baseline vs Mode B ContextGuard evaluation completed.",
+          "timestamp": "2026-12-16T16:28:45.166Z"
+        },
+        {
           "id": "act_1797435528363_ref",
           "userId": "usr_vizag_arch",
           "orgId": "org_vizag_coders",
@@ -605,8 +623,8 @@
         "enableSideBySideBaseline": true
       },
       "lastEvaluation": {
-        "runId": "eval_1797434884384",
-        "executedAt": "2026-12-16T15:28:04.384Z",
+        "runId": "eval_1797439013386",
+        "executedAt": "2026-12-16T16:36:53.387Z",
         "totalCases": 12,
         "classificationAccuracyPct": 100,
         "contextSwitchAccuracyPct": 100,
@@ -614,7 +632,7 @@
         "totalBaselineTokens": 2686,
         "totalContextGuardTokens": 1130,
         "measuredTokenSavingsPct": 57.9,
-        "avgLatencyMs": 0.81,
+        "avgLatencyMs": 1.03,
         "outcomes": [
           {
             "caseId": "eval_01",
@@ -629,7 +647,7 @@
             "tokenSavingsPct": 57,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 2.1
+            "latencyMs": 3.92
           },
           {
             "caseId": "eval_02",
@@ -644,7 +662,7 @@
             "tokenSavingsPct": 53.4,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 0.56
+            "latencyMs": 1.29
           },
           {
             "caseId": "eval_03",
@@ -659,7 +677,7 @@
             "tokenSavingsPct": 58.9,
             "noiseExcluded": true,
             "correctionApplied": true,
-            "latencyMs": 0.52
+            "latencyMs": 0.64
           },
           {
             "caseId": "eval_04",
@@ -674,7 +692,7 @@
             "tokenSavingsPct": 81.2,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 0.7
+            "latencyMs": 0.67
           },
           {
             "caseId": "eval_05",
@@ -689,7 +707,7 @@
             "tokenSavingsPct": 53.5,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 0.59
+            "latencyMs": 0.5
           },
           {
             "caseId": "eval_06",
@@ -704,7 +722,7 @@
             "tokenSavingsPct": 54.5,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 0.49
+            "latencyMs": 0.64
           },
           {
             "caseId": "eval_07",
@@ -719,7 +737,7 @@
             "tokenSavingsPct": 54.1,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 0.79
+            "latencyMs": 0.49
           },
           {
             "caseId": "eval_08",
@@ -734,7 +752,7 @@
             "tokenSavingsPct": 75.3,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 0.91
+            "latencyMs": 2.06
           },
           {
             "caseId": "eval_09",
@@ -749,7 +767,7 @@
             "tokenSavingsPct": 49.8,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 1.16
+            "latencyMs": 0.84
           },
           {
             "caseId": "eval_10",
@@ -764,7 +782,7 @@
             "tokenSavingsPct": 53.3,
             "noiseExcluded": true,
             "correctionApplied": true,
-            "latencyMs": 0.58
+            "latencyMs": 0.49
           },
           {
             "caseId": "eval_11",
@@ -779,7 +797,7 @@
             "tokenSavingsPct": 52.9,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 0.82
+            "latencyMs": 0.44
           },
           {
             "caseId": "eval_12",
@@ -794,7 +812,7 @@
             "tokenSavingsPct": 53.8,
             "noiseExcluded": true,
             "correctionApplied": false,
-            "latencyMs": 0.47
+            "latencyMs": 0.38
           }
         ]
       }

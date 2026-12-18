@@ -64,10 +64,21 @@ app.use('/api', (req, res, next) => {
 app.get('/api/health', (req: Request, res: Response) => {
   const user = getRequestUser(req);
   const state = workspaceStore.toWorkspaceState(user);
+  const hasAnyAi = state.health.llm.geminiConfigured || state.health.llm.groqConfigured;
   res.json({
     ok: true,
+    status: hasAnyAi ? 'healthy' : 'degraded',
+    runtime: process.env.VERCEL ? 'vercel-serverless' : 'node-server',
     timestamp: new Date().toISOString(),
     health: state.health,
+    env: {
+      geminiConfigured: state.health.llm.geminiConfigured,
+      groqConfigured: state.health.llm.groqConfigured,
+      hindsightConfigured: state.health.hindsight.configured,
+      redisConfigured: state.health.redis.configured,
+      mongodbConfigured: state.health.database.configured,
+      authSecretConfigured: Boolean(process.env.AUTH_SECRET),
+    },
   });
 });
 
@@ -223,18 +234,40 @@ app.post('/api/chat/process', async (req: Request, res: Response, next: NextFunc
       });
     }
 
-    if (
+    const shouldRetain =
       classification.action === RoutingAction.RETAIN ||
       classification.action === RoutingAction.SWITCH ||
       classification.action === RoutingAction.SUMMARISE ||
-      classification.action === RoutingAction.INVALIDATE
-    ) {
-      const retainRes = await hindsightAdapter.retainMemory(effectiveContext.bankId, safeInput, {
-        contextId: effectiveContext.id,
-        action: classification.action,
-        userId: user.userId,
-        orgId: user.orgId,
-      });
+      classification.action === RoutingAction.INVALIDATE;
+
+    const shouldReflect =
+      classification.action === RoutingAction.SWITCH && effectiveContext.messageCount > 0;
+
+    const [retainRes, recallRes] = await Promise.all([
+      shouldRetain
+        ? hindsightAdapter.retainMemory(effectiveContext.bankId, safeInput, {
+            contextId: effectiveContext.id,
+            action: classification.action,
+            userId: user.userId,
+            orgId: user.orgId,
+          })
+        : Promise.resolve({ synced: false }),
+      hindsightAdapter.recallMemories(
+        effectiveContext.bankId,
+        safeInput,
+        effectiveContext.id,
+        bucket.memories,
+        5
+      ),
+      shouldReflect
+        ? hindsightAdapter.reflectOnBank(
+            effectiveContext.bankId,
+            `Summarize current architectural constraints for ${effectiveContext.name}`
+          )
+        : Promise.resolve({ text: null, synced: false }),
+    ]);
+
+    if (shouldRetain) {
       hindsightRetained = retainRes.synced;
 
       createdMemory = {
@@ -286,14 +319,6 @@ app.post('/api/chat/process', async (req: Request, res: Response, next: NextFunc
       });
     }
 
-    const recallRes = await hindsightAdapter.recallMemories(
-      effectiveContext.bankId,
-      safeInput,
-      effectiveContext.id,
-      bucket.memories,
-      5
-    );
-
     if (recallRes.memories.length > 0) {
       newEvents.push({
         id: `act_${Date.now()}_rec`,
@@ -309,11 +334,7 @@ app.post('/api/chat/process', async (req: Request, res: Response, next: NextFunc
       });
     }
 
-    if (classification.action === RoutingAction.SWITCH && effectiveContext.messageCount > 0) {
-      await hindsightAdapter.reflectOnBank(
-        effectiveContext.bankId,
-        `Summarize current architectural constraints for ${effectiveContext.name}`
-      );
+    if (shouldReflect) {
       newEvents.push({
         id: `act_${Date.now()}_ref`,
         userId: user.userId,

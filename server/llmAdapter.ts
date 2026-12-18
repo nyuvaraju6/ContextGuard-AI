@@ -1,10 +1,23 @@
 import { GoogleGenAI } from '@google/genai';
 import { ModelProvider, RoutingAction } from '../src/types/contextguard';
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-});
+let cachedAiClient: GoogleGenAI | null = null;
+let cachedApiKey: string | undefined;
+
+function getAiClient(): GoogleGenAI {
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    throw new Error('GEMINI_API_KEY is not configured on the server.');
+  }
+  if (!cachedAiClient || cachedApiKey !== apiKey) {
+    cachedAiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+    cachedApiKey = apiKey;
+  }
+  return cachedAiClient;
+}
 
 export interface LlmRoutingHint {
   action: RoutingAction;
@@ -119,7 +132,7 @@ Evaluate semantic relevance, importance, novelty, future usefulness, validity, c
   try {
     if (useGroq) {
       const res = await callGroqChat(
-        'llama-3.1-8b-instant',
+        'llama-3.3-70b-versatile',
         `${systemInstruction}\nOutput JSON keys: action, detectedObjective, detectedDomain, targetContextName, semanticRelevance, importance, novelty, futureUsefulness, validity, confidence, rationale.`,
         prompt,
         true
@@ -128,7 +141,7 @@ Evaluate semantic relevance, importance, novelty, future usefulness, validity, c
     }
 
     const interaction = await withTimeout(
-      ai.interactions.create({
+      getAiClient().interactions.create({
         model: 'gemini-3.5-flash-lite',
         system_instruction: systemInstruction,
         input: prompt,
@@ -168,7 +181,7 @@ Evaluate semantic relevance, importance, novelty, future usefulness, validity, c
           },
         },
       }),
-      7000,
+      3500,
       'Controller classification'
     );
 
@@ -204,20 +217,20 @@ export async function generateAgentResponse(params: {
   }
 
   if (!avail.geminiConfigured) {
-    throw new Error('No AI provider API key is configured. Please configure GEMINI_API_KEY in Settings > Secrets.');
+    throw new Error('No AI provider API key is configured. Please configure GEMINI_API_KEY or GROQ_API_KEY in server environment variables.');
   }
 
   if (Date.now() >= hydrogenCooldownUntil) {
     try {
       const interaction = await withTimeout(
-        ai.interactions.create({
+        getAiClient().interactions.create({
           model: 'gemini-4-hydrogen',
           system_instruction: params.systemInstruction,
           input: params.prompt,
           store: false,
           generation_config: { thinking_level: 'low' },
         }),
-        5500,
+        14000,
         'gemini-4-hydrogen'
       );
 
@@ -234,22 +247,43 @@ export async function generateAgentResponse(params: {
     }
   }
 
-  // Transient 503/timeout fallback to gemini-3.5-flash-lite so live interactive sessions remain responsive
-  const fallback = await withTimeout(
-    ai.interactions.create({
-      model: 'gemini-3.5-flash-lite',
-      system_instruction: params.systemInstruction,
-      input: params.prompt,
-      store: false,
-      generation_config: { thinking_level: 'minimal' },
-    }),
-    9000,
-    'gemini-3.5-flash-lite'
-  );
+  // Transient 503/timeout fallback to gemini-3.5-flash-lite (and Groq if configured)
+  try {
+    const fallback = await withTimeout(
+      getAiClient().interactions.create({
+        model: 'gemini-3.5-flash-lite',
+        system_instruction: params.systemInstruction,
+        input: params.prompt,
+        store: false,
+        generation_config: { thinking_level: 'minimal' },
+      }),
+      15000,
+      'gemini-3.5-flash-lite'
+    );
 
-  return {
-    text: fallback.output_text?.trim() || 'Unable to generate a response for this turn.',
-    modelUsed: 'gemini-3.5-flash-lite',
-    latencyMs: Date.now() - start,
-  };
+    return {
+      text: fallback.output_text?.trim() || 'Unable to generate a response for this turn.',
+      modelUsed: 'gemini-3.5-flash-lite',
+      latencyMs: Date.now() - start,
+    };
+  } catch (err) {
+    if (isTransientUpstreamError(err) && avail.groqConfigured) {
+      try {
+        const groqRes = await callGroqChat(
+          'llama-3.3-70b-versatile',
+          params.systemInstruction,
+          params.prompt,
+          false
+        );
+        return {
+          text: groqRes.text || 'Unable to generate a response for this turn.',
+          modelUsed: 'groq/llama-3.3-70b-versatile',
+          latencyMs: Date.now() - start,
+        };
+      } catch {
+        throw err;
+      }
+    }
+    throw err;
+  }
 }
