@@ -71,5 +71,4 @@ Team Vizag Coders coordinates parallel workstreams using **Band Desktop** (`http
 ### Team Social & Article Template (Customizable per Member)
 - **LinkedIn / X Post Template**:
   > Excited to share **ContextGuard AI**, built with Team Vizag Coders for Hack With Hyderabad 4.0! Instead of cramming every message into one noisy prompt, ContextGuard acts like a network router for AI memory—classifying intent, switching isolated Hindsight memory banks automatically, and learning from user corrections. #HackWithHyderabad #Hindsight #AIAgents #VizagCoders
-- **60-Second Video Script Template (Per Member Role)**:
-  > "Hi, I'm [Name] from Team Vizag Coders, and I led [Module/Responsibility] on ContextGuard AI. [1-sentence problem]. In our implementation, [specific mechanism: e.g., Hindsight Retain/Recall/Reflect / 7-action routing / Mode A vs B benchmark] ensures [measurable benefit]. Let's watch it route a live topic switch and learn from user feedback."
+
